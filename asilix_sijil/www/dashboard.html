@@ -1,0 +1,36 @@
+{% extends "templates/web.html" %}
+
+{% block header %}
+<link rel="stylesheet" href="/assets/asilix_sijil/css/sijil.css">
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+{% endblock %}
+
+{% block content %}
+<div id="sijil-app" class="min-h-screen bg-gray-50/50">
+    <div class="fixed left-0 top-0 h-full w-24 bg-gray-950 flex flex-col items-center py-10 gap-10 z-[80] shadow-6xl">
+        <div class="text-white font-black italic text-2xl tracking-tighter cursor-pointer" @click="currentView = 'dashboard'; fetchDashboard()">AS</div>
+        <div class="h-px w-8 bg-white/10"></div>
+        <button @click="currentView = 'dashboard'; fetchDashboard()" :class="currentView === 'dashboard' ? 'text-indigo-500' : 'text-gray-600'" class="hover:text-white transition-colors" title="Dashboard Matrix"><i class="fas fa-th-large text-xl"></i></button>
+        <button @click="fetchInbox()" :class="currentView === 'inbox' ? 'text-indigo-500' : 'text-gray-600'" class="hover:text-white transition-colors" title="Inbox Signals"><i class="fas fa-inbox text-xl"></i></button>
+        <button @click="fetchOutgoing()" :class="currentView === 'outgoing' ? 'text-indigo-500' : 'text-gray-600'" class="hover:text-white transition-colors" title="Outgoing Signals"><i class="fas fa-paper-plane text-xl"></i></button>
+        <button @click="currentView = 'reports'" :class="currentView === 'reports' ? 'text-indigo-500' : 'text-gray-600'" class="hover:text-white transition-colors" title="Analytical Matrix"><i class="fas fa-chart-pie text-xl"></i></button>
+    </div>
+
+    <div class="ml-24">
+        <sijil-dashboard v-if="currentView === 'dashboard'" :stats="dashboardStats.summary" :recent="dashboardStats.recent_signals" @new="openForm()" @view="viewDetail"></sijil-dashboard>
+        <sijil-list v-if="currentView === 'inbox'" title="Inbox Discovery Matrix" :signals="correspondenceSignals" :currentFilter="filterStatus" @filter="fetchInbox" @view="viewDetail" @edit="openForm"></sijil-list>
+        <sijil-list v-if="currentView === 'outgoing'" title="Outgoing Discovery Matrix" :signals="correspondenceSignals" :currentFilter="filterStatus" @filter="fetchOutgoing" @view="viewDetail" @edit="openForm"></sijil-list>
+        <sijil-detail v-if="currentView === 'detail'" :docname="selectedDoc" @back="currentView = 'inbox'"></sijil-detail>
+        <sijil-reports v-if="currentView === 'reports'"></sijil-reports>
+
+        <sijil-form v-if="showForm" :docname="selectedDoc" @close="showForm = false" @save="showForm = false; fetchDashboard()"></sijil-form>
+    </div>
+</div>
+
+<script src="/assets/asilix_sijil/js/components/Dashboard.js"></script>
+<script src="/assets/asilix_sijil/js/components/CorrespondenceList.js"></script>
+<script src="/assets/asilix_sijil/js/components/CorrespondenceForm.js"></script>
+<script src="/assets/asilix_sijil/js/components/CorrespondenceDetail.js"></script>
+<script src="/assets/asilix_sijil/js/components/Reports.js"></script>
+<script src="/assets/asilix_sijil/js/sijil.js"></script>
+{% endblock %}

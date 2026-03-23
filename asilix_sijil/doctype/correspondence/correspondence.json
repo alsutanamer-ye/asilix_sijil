@@ -1,0 +1,191 @@
+{
+ "actions": [],
+ "creation": "2026-03-24 00:00:00",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_discovery",
+  "serial",
+  "type",
+  "subject",
+  "date",
+  "column_break_5",
+  "status",
+  "priority",
+  "due_date",
+  "section_routing",
+  "owner",
+  "assigned_to",
+  "column_break_11",
+  "sender",
+  "receiver",
+  "reference",
+  "section_content",
+  "content",
+  "parent_correspondence",
+  "section_attachments",
+  "attachments",
+  "section_history",
+  "actions"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_discovery",
+   "fieldtype": "Section Break",
+   "label": "Discovery Matrix"
+  },
+  {
+   "fieldname": "serial",
+   "fieldtype": "Data",
+   "label": "Anycast Serial",
+   "read_only": 1
+  },
+  {
+   "fieldname": "type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Correspondence Type",
+   "options": "Correspondence Type",
+   "reqd": 1
+  },
+  {
+   "fieldname": "subject",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "label": "Subject",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "label": "Mission Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Workflow Status",
+   "options": "Draft\nPending\nIn Progress\nCompleted\nArchived\nCancelled",
+   "reqd": 1
+  },
+  {
+   "default": "Normal",
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority Tier",
+   "options": "Normal\nUrgent\nHigh"
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Deadline Discovery"
+  },
+  {
+   "fieldname": "section_routing",
+   "fieldtype": "Section Break",
+   "label": "Routing Strategy"
+  },
+  {
+   "fieldname": "owner",
+   "fieldtype": "Link",
+   "label": "Primary Node Owner",
+   "options": "User"
+  },
+  {
+   "fieldname": "assigned_to",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Current Task Node",
+   "options": "User"
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sender",
+   "fieldtype": "Data",
+   "label": "Signal Origin (Sender)"
+  },
+  {
+   "fieldname": "receiver",
+   "fieldtype": "Data",
+   "label": "Signal Target (Receiver)"
+  },
+  {
+   "fieldname": "reference",
+   "fieldtype": "Data",
+   "label": "External Node Reference"
+  },
+  {
+   "fieldname": "section_content",
+   "fieldtype": "Section Break",
+   "label": "Payload Content"
+  },
+  {
+   "fieldname": "content",
+   "fieldtype": "Text Editor",
+   "label": "Body Description"
+  },
+  {
+   "fieldname": "parent_correspondence",
+   "fieldtype": "Link",
+   "label": "Parent Signal Node",
+   "options": "Correspondence"
+  },
+  {
+   "fieldname": "section_attachments",
+   "fieldtype": "Section Break",
+   "label": "Anycast Attachments"
+  },
+  {
+   "fieldname": "attachments",
+   "fieldtype": "Table",
+   "label": "Linked Files",
+   "options": "Correspondence Attachment"
+  },
+  {
+   "fieldname": "section_history",
+   "fieldtype": "Section Break",
+   "label": "Workflow Action Log"
+  },
+  {
+   "fieldname": "actions",
+   "fieldtype": "Table",
+   "label": "Action Discovery History",
+   "options": "Correspondence Action"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "modified": "2026-03-24 00:00:00",
+ "modified_by": "Administrator",
+ "module": "Asilix Sijil",
+ "name": "Correspondence",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
